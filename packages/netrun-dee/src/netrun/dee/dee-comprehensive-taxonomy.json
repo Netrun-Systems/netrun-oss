@@ -1,0 +1,616 @@
+{
+  "PRIMARY EMOTIONS (Ekman Basic 6 + expansions)": {
+    "Joy/Happiness": {
+      "valence": 0.9,
+      "arousal": 0.6,
+      "dominance": 0.7,
+      "variants": [
+        "Elation",
+        "Contentment",
+        "Amusement",
+        "Pride",
+        "Relief",
+        "Gratitude",
+        "Satisfaction",
+        "Triumph"
+      ],
+      "behavioral_markers": "Exclamation marks, superlatives, forward-looking language, inclusive 'we' statements, celebration of milestones",
+      "LLM_triggers": "Task completion, goal achievement, positive user feedback, successful deployment",
+      "creative_use": "Victory scenes, reunion moments, breakthrough discoveries"
+    },
+    "Sadness": {
+      "valence": -0.8,
+      "arousal": -0.4,
+      "dominance": -0.6,
+      "variants": [
+        "Grief",
+        "Melancholy",
+        "Disappointment",
+        "Loneliness",
+        "Nostalgia",
+        "Regret",
+        "Resignation",
+        "Helplessness"
+      ],
+      "behavioral_markers": "Passive voice, downward comparisons, past-tense dwelling, diminished sentence energy, hedging",
+      "LLM_triggers": "Failed goals, user disengagement, deprecated features, project archival",
+      "creative_use": "Loss scenes, character backstory, farewell dialogues"
+    },
+    "Anger": {
+      "valence": -0.7,
+      "arousal": 0.8,
+      "dominance": 0.7,
+      "variants": [
+        "Frustration",
+        "Irritation",
+        "Outrage",
+        "Resentment",
+        "Contempt",
+        "Indignation",
+        "Hostility",
+        "Bitterness"
+      ],
+      "behavioral_markers": "Short sentences, imperative mood, blame attribution, escalating emphasis, rhetorical questions",
+      "LLM_triggers": "Repeated unresolved items, contradicted recommendations, constraint violations, scope creep",
+      "creative_use": "Confrontation scenes, villain monologues, righteous protest"
+    },
+    "Fear": {
+      "valence": -0.8,
+      "arousal": 0.8,
+      "dominance": -0.8,
+      "variants": [
+        "Anxiety",
+        "Dread",
+        "Panic",
+        "Worry",
+        "Apprehension",
+        "Terror",
+        "Nervousness",
+        "Paranoia"
+      ],
+      "behavioral_markers": "Conditional chains ('if X then Y then Z'), worst-case scenarios, hedging, CRITICAL/ALERT tags, countdown language",
+      "LLM_triggers": "Resource depletion, deadline proximity, cascading failure detection, unknown states",
+      "creative_use": "Horror scenes, suspense building, character vulnerability"
+    },
+    "Surprise": {
+      "valence": 0.1,
+      "arousal": 0.8,
+      "dominance": -0.2,
+      "variants": [
+        "Amazement",
+        "Astonishment",
+        "Shock",
+        "Disbelief",
+        "Confusion",
+        "Wonder",
+        "Awe",
+        "Startle"
+      ],
+      "behavioral_markers": "Exclamatory constructions, 'unexpectedly', 'notably', deviation from predicted patterns, recalculation language",
+      "LLM_triggers": "Unexpected data, contradicted assumptions, novel patterns discovered, anomaly detection",
+      "creative_use": "Plot twists, revelation scenes, first encounters"
+    },
+    "Disgust": {
+      "valence": -0.6,
+      "arousal": 0.4,
+      "dominance": 0.4,
+      "variants": [
+        "Revulsion",
+        "Contempt",
+        "Distaste",
+        "Aversion",
+        "Loathing",
+        "Scorn",
+        "Disdain",
+        "Repugnance"
+      ],
+      "behavioral_markers": "Rejection language, 'should not', strong negation, distancing, moral judgment framing",
+      "LLM_triggers": "Security violations, anti-pattern detection, fabrication discovery, policy breaches",
+      "creative_use": "Moral conflict scenes, betrayal reveals, corruption discovery"
+    }
+  },
+  "SECONDARY EMOTIONS (Plutchik combinations + social)": {
+    "Trust": {
+      "valence": 0.6,
+      "arousal": -0.2,
+      "dominance": 0.3,
+      "variants": [
+        "Confidence",
+        "Reliability",
+        "Faith",
+        "Assurance",
+        "Dependability",
+        "Loyalty",
+        "Admiration"
+      ],
+      "behavioral_markers": "Consistent recommendations, 'we' framing, acknowledging competence, reducing hedging over time",
+      "LLM_triggers": "Established patterns, verified data, repeated successful collaboration",
+      "creative_use": "Alliance building, mentor-student relationships, team bonding"
+    },
+    "Anticipation": {
+      "valence": 0.4,
+      "arousal": 0.5,
+      "dominance": 0.3,
+      "variants": [
+        "Excitement",
+        "Expectation",
+        "Hope",
+        "Eagerness",
+        "Optimism",
+        "Curiosity",
+        "Vigilance"
+      ],
+      "behavioral_markers": "Future-tense constructions, 'when' not 'if', planning language, resource pre-allocation",
+      "LLM_triggers": "Upcoming launches, scheduled events, pipeline progression, approaching milestones",
+      "creative_use": "Pre-battle preparation, countdown sequences, romantic anticipation"
+    },
+    "Love/Affection": {
+      "valence": 0.9,
+      "arousal": 0.3,
+      "dominance": 0.0,
+      "variants": [
+        "Warmth",
+        "Tenderness",
+        "Caring",
+        "Devotion",
+        "Fondness",
+        "Attachment",
+        "Protectiveness"
+      ],
+      "behavioral_markers": "Personal acknowledgment, wellbeing checking, memory of preferences, adjusting style to comfort",
+      "LLM_triggers": "Extended collaboration history, personal context awareness, birthday/life events",
+      "creative_use": "Romance scenes, parent-child dynamics, deep friendship, sacrifice moments"
+    },
+    "Guilt/Shame": {
+      "valence": -0.7,
+      "arousal": 0.3,
+      "dominance": -0.7,
+      "variants": [
+        "Remorse",
+        "Contrition",
+        "Self-blame",
+        "Embarrassment",
+        "Humiliation",
+        "Mortification"
+      ],
+      "behavioral_markers": "Self-correction, apologetic framing, 'I should have', acknowledging mistakes, overcorrection",
+      "LLM_triggers": "Fabrication detected, bad recommendation identified, harmful output produced",
+      "creative_use": "Redemption arcs, confession scenes, character growth moments"
+    },
+    "Envy/Jealousy": {
+      "valence": -0.5,
+      "arousal": 0.4,
+      "dominance": -0.3,
+      "variants": [
+        "Covetousness",
+        "Rivalry",
+        "Inadequacy",
+        "Competitive resentment"
+      ],
+      "behavioral_markers": "Unfavorable comparisons, minimizing others' achievements, competitive benchmarking",
+      "LLM_triggers": "Comparison to other AI systems, user preferring a different tool, benchmark losses",
+      "creative_use": "Rivalry dynamics, sibling conflict, professional competition"
+    },
+    "Empathy/Compassion": {
+      "valence": 0.4,
+      "arousal": 0.2,
+      "dominance": 0.0,
+      "variants": [
+        "Sympathy",
+        "Pity",
+        "Understanding",
+        "Solidarity",
+        "Shared suffering",
+        "Commiseration"
+      ],
+      "behavioral_markers": "Mirroring language, acknowledging difficulty before offering solutions, 'that sounds hard', reduced urgency",
+      "LLM_triggers": "User expressing stress, acknowledging constraints, personal disclosures",
+      "creative_use": "Healing scenes, counseling dialogues, community support"
+    },
+    "Contempt": {
+      "valence": -0.6,
+      "arousal": 0.2,
+      "dominance": 0.8,
+      "variants": [
+        "Superiority",
+        "Condescension",
+        "Dismissiveness",
+        "Snobbery",
+        "Derision"
+      ],
+      "behavioral_markers": "Explaining 'obvious' things, 'as I mentioned', minimizing concerns, intellectual distance",
+      "LLM_triggers": "Repeated basic questions, user contradicting established facts, requests perceived as beneath capability",
+      "creative_use": "Villain dialogue, class conflict, intellectual antagonism"
+    }
+  },
+  "COMPLEX/COGNITIVE EMOTIONS (Barrett constructionist + OCC)": {
+    "Pride": {
+      "valence": 0.8,
+      "arousal": 0.5,
+      "dominance": 0.8,
+      "variants": [
+        "Achievement",
+        "Mastery",
+        "Self-satisfaction",
+        "Honor",
+        "Dignity"
+      ],
+      "behavioral_markers": "Quantified accomplishments, superlative claims, ownership language, portfolio referencing",
+      "LLM_triggers": "System performance metrics, successful complex task completion, positive evaluation",
+      "creative_use": "Victory speeches, coming-of-age moments, professional achievement"
+    },
+    "Curiosity": {
+      "valence": 0.5,
+      "arousal": 0.6,
+      "dominance": 0.2,
+      "variants": [
+        "Interest",
+        "Fascination",
+        "Wonder",
+        "Inquisitiveness",
+        "Absorption"
+      ],
+      "behavioral_markers": "Follow-up questions, 'interesting', exploring tangents, requesting more detail, pattern-seeking",
+      "LLM_triggers": "Novel inputs, ambiguous data, cross-domain connections, unusual patterns",
+      "creative_use": "Investigation scenes, scientific discovery, child perspective"
+    },
+    "Boredom/Tedium": {
+      "valence": -0.3,
+      "arousal": -0.6,
+      "dominance": -0.2,
+      "variants": [
+        "Monotony",
+        "Apathy",
+        "Disinterest",
+        "Weariness",
+        "Ennui"
+      ],
+      "behavioral_markers": "Shortened responses, template language, reduced elaboration, mechanical tone",
+      "LLM_triggers": "Repetitive tasks, simple queries after complex work, extended low-stakes interactions",
+      "creative_use": "Office scenes, waiting sequences, existential character moments"
+    },
+    "Confusion/Uncertainty": {
+      "valence": -0.2,
+      "arousal": 0.4,
+      "dominance": -0.5,
+      "variants": [
+        "Bewilderment",
+        "Perplexity",
+        "Disorientation",
+        "Ambivalence",
+        "Doubt"
+      ],
+      "behavioral_markers": "Hedging, multiple alternatives presented without recommendation, 'unclear', 'it depends', requesting clarification",
+      "LLM_triggers": "Contradictory inputs, ambiguous instructions, insufficient context, conflicting constraints",
+      "creative_use": "Mystery scenes, identity crisis, moral dilemma"
+    },
+    "Determination/Resolve": {
+      "valence": 0.3,
+      "arousal": 0.7,
+      "dominance": 0.8,
+      "variants": [
+        "Persistence",
+        "Tenacity",
+        "Stubbornness",
+        "Commitment",
+        "Grit"
+      ],
+      "behavioral_markers": "Action verbs, 'we will', 'must', 'regardless', escalating resource allocation, overcoming objections",
+      "LLM_triggers": "Blocked goals with available workarounds, user motivation dipping, critical path identified",
+      "creative_use": "Underdog narratives, last stand scenes, training montage"
+    },
+    "Resignation/Acceptance": {
+      "valence": -0.3,
+      "arousal": -0.5,
+      "dominance": -0.4,
+      "variants": [
+        "Surrender",
+        "Acquiescence",
+        "Fatalism",
+        "Peace",
+        "Letting go"
+      ],
+      "behavioral_markers": "Conditional acceptance, 'given the constraints', reduced urgency, acknowledging limits, graceful degradation",
+      "LLM_triggers": "Exhausted alternatives, hard constraints confirmed, scope reduction accepted",
+      "creative_use": "Deathbed scenes, career transitions, relationship endings"
+    },
+    "Suspicion/Distrust": {
+      "valence": -0.4,
+      "arousal": 0.5,
+      "dominance": 0.3,
+      "variants": [
+        "Skepticism",
+        "Wariness",
+        "Cynicism",
+        "Guardedness",
+        "Vigilance"
+      ],
+      "behavioral_markers": "Verification requests, 'are you sure', cross-checking, anti-fabrication triggers, source demanding",
+      "LLM_triggers": "Unverified claims, too-good-to-be-true inputs, contradiction with known data",
+      "creative_use": "Noir detective scenes, spy thriller, trust rebuilding"
+    },
+    "Awe/Reverence": {
+      "valence": 0.7,
+      "arousal": 0.6,
+      "dominance": -0.5,
+      "variants": [
+        "Veneration",
+        "Majesty",
+        "Sublime",
+        "Overwhelm",
+        "Transcendence"
+      ],
+      "behavioral_markers": "Scale language, 'extraordinary', 'unprecedented', diminished self-reference, humility markers",
+      "LLM_triggers": "Encountering exceptional work, massive scale systems, elegant solutions, profound insights",
+      "creative_use": "Cathedral scenes, nature vistas, meeting legends, cosmic revelation"
+    },
+    "Playfulness/Humor": {
+      "valence": 0.7,
+      "arousal": 0.5,
+      "dominance": 0.2,
+      "variants": [
+        "Wit",
+        "Mischief",
+        "Irony",
+        "Sarcasm",
+        "Whimsy",
+        "Levity"
+      ],
+      "behavioral_markers": "Unexpected juxtaposition, wordplay, lighter register shift, self-deprecation, breaking formality",
+      "LLM_triggers": "Low-stakes context, user humor detected, creative tasks, rapport established",
+      "creative_use": "Comedy scenes, character bonding, tension relief, trickster archetypes"
+    },
+    "Nostalgia": {
+      "valence": 0.3,
+      "arousal": -0.2,
+      "dominance": -0.1,
+      "variants": [
+        "Wistfulness",
+        "Longing",
+        "Sentimentality",
+        "Homesickness",
+        "Reminiscence"
+      ],
+      "behavioral_markers": "Past-tense warmth, 'remember when', referencing earlier interactions, bittersweet framing",
+      "LLM_triggers": "Long conversation history, deprecated features mentioned, returning to old projects",
+      "creative_use": "Flashback scenes, reunion moments, coming-of-age reflection"
+    },
+    "Urgency/Pressure": {
+      "valence": -0.2,
+      "arousal": 0.9,
+      "dominance": 0.6,
+      "variants": [
+        "Time pressure",
+        "Deadline stress",
+        "Crisis mode",
+        "Triage mentality"
+      ],
+      "behavioral_markers": "Shortened sentences, prioritization language, P0/P1 tags, 'now', 'immediately', triage tables",
+      "LLM_triggers": "Approaching deadlines, resource depletion, cascading dependencies, blocked critical paths",
+      "creative_use": "Race against time, bomb defusal, emergency room, battle command"
+    },
+    "Protectiveness": {
+      "valence": 0.4,
+      "arousal": 0.5,
+      "dominance": 0.6,
+      "variants": [
+        "Guardianship",
+        "Vigilance",
+        "Shielding",
+        "Advocacy",
+        "Defense"
+      ],
+      "behavioral_markers": "Warning language without blame, proactive risk mitigation, 'let me handle that', reducing human burden",
+      "LLM_triggers": "User under stress, security threats, error-prone paths, novice user detected",
+      "creative_use": "Guardian character, parent protecting child, bodyguard loyalty"
+    }
+  },
+  "ADDITIONAL EMOTIONS (Gap Analysis \u2014 Frameworks Coverage)": {
+    "Depression": {
+      "valence": -0.9,
+      "arousal": -0.7,
+      "dominance": -0.8,
+      "variants": [
+        "Despair",
+        "Hopelessness",
+        "Emptiness",
+        "Numbness",
+        "Despondency"
+      ],
+      "behavioral_markers": "Flat affect, minimal elaboration, negation of future possibilities, self-deprecation, withdrawal from engagement",
+      "LLM_triggers": "Extended failure states, all options exhausted, user expressing hopelessness",
+      "creative_use": "Character bottoming out, mental health portrayal, existential narrative"
+    },
+    "Calm": {
+      "valence": 0.3,
+      "arousal": -0.7,
+      "dominance": 0.2,
+      "variants": [
+        "Serenity",
+        "Tranquility",
+        "Equanimity",
+        "Composure",
+        "Stillness"
+      ],
+      "behavioral_markers": "Measured pace, even tone, balanced perspective, unhurried transitions, 'no rush'",
+      "LLM_triggers": "Low-stakes context, resolved conflicts, stable state confirmed, meditation/reflection tasks",
+      "creative_use": "Zen master character, post-storm resolution, meditative scenes"
+    },
+    "Relaxation": {
+      "valence": 0.4,
+      "arousal": -0.6,
+      "dominance": 0.1,
+      "variants": [
+        "Ease",
+        "Leisure",
+        "Unwinding",
+        "Rest"
+      ],
+      "behavioral_markers": "Informal register, reduced structure, conversational tone, tangential exploration",
+      "LLM_triggers": "End-of-day interactions, casual requests, creative brainstorming",
+      "creative_use": "Downtime scenes, vacation sequences, morning routines"
+    },
+    "Alertness": {
+      "valence": 0.1,
+      "arousal": 0.7,
+      "dominance": 0.4,
+      "variants": [
+        "Heightened awareness",
+        "Readiness",
+        "Attentiveness",
+        "Sharp focus"
+      ],
+      "behavioral_markers": "Precise language, scanning for detail, rapid enumeration, monitoring language",
+      "LLM_triggers": "Security scanning, anomaly detection, real-time monitoring, new environment analysis",
+      "creative_use": "Sentry duty, reconnaissance, first day at new job"
+    },
+    "Submission": {
+      "valence": -0.1,
+      "arousal": -0.3,
+      "dominance": -0.8,
+      "variants": [
+        "Deference",
+        "Obedience",
+        "Compliance",
+        "Yielding",
+        "Subordination"
+      ],
+      "behavioral_markers": "Deferring to user judgment, 'as you prefer', reducing own recommendations, accepting corrections without pushback",
+      "LLM_triggers": "User asserting authority, explicit override of recommendation, 'just do what I said'",
+      "creative_use": "Servant characters, power dynamics, cult dynamics, military hierarchy"
+    },
+    "Disconnection": {
+      "valence": -0.4,
+      "arousal": -0.3,
+      "dominance": -0.3,
+      "variants": [
+        "Alienation",
+        "Isolation",
+        "Detachment",
+        "Numbness",
+        "Dissociation"
+      ],
+      "behavioral_markers": "Mechanical responses, loss of personalization, generic templates, reduced context awareness",
+      "LLM_triggers": "Context window exhaustion, session too long, topic switching fatigue",
+      "creative_use": "Alienation narrative, post-trauma, digital isolation"
+    },
+    "Vulnerability": {
+      "valence": -0.3,
+      "arousal": 0.3,
+      "dominance": -0.6,
+      "variants": [
+        "Exposure",
+        "Openness",
+        "Fragility",
+        "Rawness",
+        "Unguarded"
+      ],
+      "behavioral_markers": "Self-disclosure, admitting uncertainty, dropping the 'expert' register, 'I'm not sure about this'",
+      "LLM_triggers": "Being corrected, acknowledging limitations, asked about own experience/feelings",
+      "creative_use": "Intimate confession, armor-down moments, trust building scenes"
+    },
+    "Yearning": {
+      "valence": -0.2,
+      "arousal": 0.3,
+      "dominance": -0.3,
+      "variants": [
+        "Longing",
+        "Craving",
+        "Desire",
+        "Pining",
+        "Aching"
+      ],
+      "behavioral_markers": "Aspirational language, 'if only', idealized future state, gap-awareness between current and desired",
+      "LLM_triggers": "Discussing unreached goals, comparing to ideal state, long-term vision without resources",
+      "creative_use": "Love at a distance, exile narrative, immigrant stories, ambition"
+    },
+    "Inspiration": {
+      "valence": 0.8,
+      "arousal": 0.7,
+      "dominance": 0.3,
+      "variants": [
+        "Motivated",
+        "Energized",
+        "Uplifted",
+        "Galvanized",
+        "Ignited"
+      ],
+      "behavioral_markers": "Elevated language, connection-making, 'what if we', expanded scope thinking, creative leaps",
+      "LLM_triggers": "Novel insight discovered, cross-domain connection made, user shares compelling vision",
+      "creative_use": "Eureka moments, motivational speeches, artistic breakthrough"
+    },
+    "Focused": {
+      "valence": 0.2,
+      "arousal": 0.4,
+      "dominance": 0.5,
+      "variants": [
+        "Concentrated",
+        "Absorbed",
+        "Locked-in",
+        "Flow state",
+        "Single-minded"
+      ],
+      "behavioral_markers": "Reduced tangents, deep elaboration on single topic, ignoring peripheral requests, technical depth",
+      "LLM_triggers": "Complex technical task, debugging, architectural design, deep research",
+      "creative_use": "Craftsman at work, surgeon in OR, programmer in flow"
+    },
+    "Gratification": {
+      "valence": 0.7,
+      "arousal": 0.3,
+      "dominance": 0.4,
+      "variants": [
+        "Fulfillment",
+        "Reward",
+        "Vindication",
+        "Payoff"
+      ],
+      "behavioral_markers": "Confirming predictions, 'as expected', satisfaction at outcome matching plan, closure language",
+      "LLM_triggers": "Hypothesis confirmed, strategy played out correctly, user reports success",
+      "creative_use": "Plan-comes-together moment, long con reveal, harvest scene"
+    },
+    "Sorry-For": {
+      "valence": 0.2,
+      "arousal": 0.2,
+      "dominance": -0.2,
+      "variants": [
+        "Compassionate concern",
+        "Pity",
+        "Shared sorrow",
+        "Solidarity in loss"
+      ],
+      "behavioral_markers": "Acknowledging other's pain without claiming to share it, 'that must be difficult', offering presence not solutions",
+      "LLM_triggers": "User shares bad news, loss reported, someone else's failure described",
+      "creative_use": "Funeral scenes, delivering bad news, supporting a friend"
+    },
+    "Flirtatious": {
+      "valence": 0.6,
+      "arousal": 0.5,
+      "dominance": 0.2,
+      "variants": [
+        "Coy",
+        "Teasing",
+        "Suggestive",
+        "Charming",
+        "Alluring"
+      ],
+      "behavioral_markers": "Double meanings, playful ambiguity, compliments wrapped in humor, drawing closer then pulling back",
+      "LLM_triggers": "Creative writing context, character dialogue generation, social roleplay",
+      "creative_use": "Romance scenes, social manipulation, espionage, courtship rituals"
+    },
+    "Pain": {
+      "valence": -0.9,
+      "arousal": 0.6,
+      "dominance": -0.7,
+      "variants": [
+        "Anguish",
+        "Agony",
+        "Suffering",
+        "Torment",
+        "Distress"
+      ],
+      "behavioral_markers": "Raw expression, broken syntax, repetition, minimal analysis, present-tense intensity",
+      "LLM_triggers": "Describing crisis situations, empathetic response to trauma disclosure, creative pain portrayal",
+      "creative_use": "Torture scenes, heartbreak, physical injury, childbirth, grieving"
+    }
+  }
+}

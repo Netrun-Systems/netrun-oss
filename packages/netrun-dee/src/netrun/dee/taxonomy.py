@@ -1,8 +1,11 @@
 """DEE Taxonomy — 39 profiles loaded from the canonical JSON and compiled into DEEProfile objects."""
 
 import json
-import os
+from importlib import resources
+
 from .types import DEEProfile
+
+_TAXONOMY_FILE = "dee-comprehensive-taxonomy.json"
 
 # Category keys in the JSON mapped to our category labels and profile ordering
 _CATEGORY_MAP = [
@@ -28,20 +31,15 @@ _CATEGORY_MAP = [
 
 
 def _load_taxonomy() -> tuple[dict[str, DEEProfile], list[DEEProfile]]:
-    """Load taxonomy from the canonical JSON file and build DEEProfile objects."""
-    # Try multiple paths: relative to this file, then the known workspace path
-    json_path = os.path.join(
-        os.path.dirname(__file__), '..', '..', '..', '..',
-        'boardroom', 'reports', 'research', 'dee-comprehensive-taxonomy.json'
-    )
-    if not os.path.exists(json_path):
-        json_path = '/data/workspace/github/boardroom/reports/research/dee-comprehensive-taxonomy.json'
-
-    if os.path.exists(json_path):
-        with open(json_path, 'r') as f:
-            raw = json.load(f)
-    else:
-        raw = None
+    """Load taxonomy from the JSON bundled with the package and build DEEProfile objects."""
+    try:
+        text = resources.files(__package__).joinpath(_TAXONOMY_FILE).read_text(encoding="utf-8")
+    except FileNotFoundError as exc:
+        raise RuntimeError(
+            f"netrun-dee: bundled taxonomy {_TAXONOMY_FILE} is missing from the "
+            "installed package; reinstall netrun-dee"
+        ) from exc
+    raw = json.loads(text)
 
     profiles_dict: dict[str, DEEProfile] = {}
     profiles_list: list[DEEProfile] = []
@@ -51,34 +49,24 @@ def _load_taxonomy() -> tuple[dict[str, DEEProfile], list[DEEProfile]]:
         for name in profile_names:
             profile_id = f"DEE-{idx:02d}"
 
-            if raw and cat_key in raw and name in raw[cat_key]:
+            try:
                 data = raw[cat_key][name]
-                profile = DEEProfile(
-                    id=profile_id,
-                    name=name,
-                    category=category,
-                    valence=float(data['valence']),
-                    arousal=float(data['arousal']),
-                    dominance=float(data['dominance']),
-                    variants=data.get('variants', []),
-                    behavioral_markers=data.get('behavioral_markers', ''),
-                    llm_triggers=data.get('LLM_triggers', ''),
-                    creative_use=data.get('creative_use', ''),
-                )
-            else:
-                # Fallback with embedded values (should not happen if JSON is present)
-                profile = DEEProfile(
-                    id=profile_id,
-                    name=name,
-                    category=category,
-                    valence=0.0,
-                    arousal=0.0,
-                    dominance=0.0,
-                    variants=[],
-                    behavioral_markers='',
-                    llm_triggers='',
-                    creative_use='',
-                )
+            except KeyError as exc:
+                raise RuntimeError(
+                    f"netrun-dee: taxonomy JSON has no profile {name!r} under {cat_key!r}"
+                ) from exc
+            profile = DEEProfile(
+                id=profile_id,
+                name=name,
+                category=category,
+                valence=float(data['valence']),
+                arousal=float(data['arousal']),
+                dominance=float(data['dominance']),
+                variants=data.get('variants', []),
+                behavioral_markers=data.get('behavioral_markers', ''),
+                llm_triggers=data.get('LLM_triggers', ''),
+                creative_use=data.get('creative_use', ''),
+            )
 
             profiles_dict[profile_id] = profile
             profiles_list.append(profile)
