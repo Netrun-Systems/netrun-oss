@@ -299,14 +299,13 @@ class CacheManager:
         if not self._initialized:
             await self.initialize()
 
-        # Invalidate L1
-        await self.l1_cache.delete(key)
-
         # Increment in L2 if available
         if self._redis_available and self.l2_cache:
+            # Invalidate L1 so reads fetch the authoritative L2 value
+            await self.l1_cache.delete(key)
             return await self.l2_cache.increment(key, amount)
         else:
-            # Fallback to L1
+            # L1-only mode: L1 holds the counter, so increment in place
             return await self.l1_cache.increment(key, amount)
 
     async def decrement(self, key: str, amount: int = 1) -> Optional[int]:

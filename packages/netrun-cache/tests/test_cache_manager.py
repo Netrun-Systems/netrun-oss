@@ -408,14 +408,29 @@ class TestCacheManager:
         # Use a unique counter name to avoid conflicts
         counter_name = "fallback_counter_unique"
 
-        # Note: increment() invalidates L1 cache each time it's called
-        # This means when falling back to L1, each increment starts fresh
         result1 = await manager.increment(counter_name, 5)
         assert result1 == 5
 
-        # Second increment - L1 gets deleted first, so starts from 0 + 3 = 3
-        # This is the expected behavior when using L1 fallback with the current implementation
+        # In L1-only mode the counter is incremented in place, not reset
         result2 = await manager.increment(counter_name, 3)
-        assert result2 == 3  # Not 8, because L1 cache was invalidated
+        assert result2 == 8
+
+        await manager.close()
+
+    async def test_l1_only_counter_accumulates_when_no_redis(self) -> None:
+        """Regression: increment/decrement must not reset the L1 counter without Redis."""
+        config = CacheConfig(
+            namespace="test_l1_counter_regression",
+            redis_host="invalid_host",
+            redis_port=9999,
+        )
+
+        manager = CacheManager(config=config)
+        await manager.initialize()
+        assert manager._redis_available is False
+
+        assert await manager.increment("l1_counter", 10) == 10
+        assert await manager.increment("l1_counter", 5) == 15
+        assert await manager.decrement("l1_counter", 3) == 12
 
         await manager.close()
