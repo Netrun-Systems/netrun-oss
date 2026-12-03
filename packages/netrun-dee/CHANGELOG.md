@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-02)
+
+### Fixed
+- The 39-profile taxonomy (`dee-comprehensive-taxonomy.json`) is now bundled inside the package and loaded with `importlib.resources`. 1.0.0 read it from a path outside the package, so installs from PyPI got every profile with valence/arousal/dominance 0.0 and no variants.
+- A missing or incomplete taxonomy now raises `RuntimeError` at import instead of silently returning zeroed profiles.
+
 ## 1.0.0 (2026-04-12)
 
 ### Package Structure
