@@ -9,6 +9,7 @@ import pytest
 import asyncio
 import logging
 import json
+import os
 from pathlib import Path
 from unittest.mock import MagicMock
 
@@ -17,15 +18,17 @@ from unittest.mock import MagicMock
 class TestAsyncUtils:
     """Test async utilities fixtures."""
 
+    # The package's own session-scoped event_loop fixture was removed (it
+    # conflicts with pytest-asyncio >= 0.23); pytest-asyncio supplies the loop.
     @pytest.mark.asyncio
-    async def test_event_loop_fixture(self, event_loop):
-        """Test session-scoped event loop fixture."""
-        assert event_loop is not None
+    async def test_event_loop_fixture(self):
+        """Test async tests run on a live event loop."""
+        event_loop = asyncio.get_running_loop()
         assert isinstance(event_loop, asyncio.AbstractEventLoop)
         assert not event_loop.is_closed()
 
     @pytest.mark.asyncio
-    async def test_event_loop_can_run_tasks(self, event_loop):
+    async def test_event_loop_can_run_tasks(self):
         """Test event loop can execute async tasks."""
         async def sample_task():
             return "completed"
@@ -401,12 +404,110 @@ class TestLoggingFixtures:
         assert exception_log_record.levelname == "ERROR"
 
 
+# Regression tests for the optional SQLAlchemy dependency (2.1.1)
+class TestOptionalSqlalchemy:
+    """The plugin must load, and database fixtures must skip, without SQLAlchemy."""
+
+    # Runs in a subprocess so the import happens with sqlalchemy blocked
+    # (a None entry in sys.modules makes `import sqlalchemy` raise ImportError),
+    # whether or not it is installed in this environment.
+    _BLOCK_SQLALCHEMY = (
+        "import sys\n"
+        "for name in ('sqlalchemy', 'sqlalchemy.ext', 'sqlalchemy.ext.asyncio', 'sqlalchemy.orm'):\n"
+        "    sys.modules[name] = None\n"
+    )
+
+    @staticmethod
+    def _run(code, *args):
+        import os
+        import subprocess
+        import sys
+
+        package_root = Path(__file__).resolve().parent.parent
+        env = dict(os.environ)
+        env["PYTHONPATH"] = os.pathsep.join(
+            [str(package_root), str(package_root.parent / "netrun-core"), env.get("PYTHONPATH", "")]
+        )
+        env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+        return subprocess.run(
+            [sys.executable, "-B", "-c", code, *args],
+            capture_output=True,
+            text=True,
+            env=env,
+            cwd=str(package_root),
+        )
+
+    def test_plugin_imports_without_sqlalchemy(self):
+        """Importing the pytest11 entry point module must not need SQLAlchemy."""
+        result = self._run(
+            self._BLOCK_SQLALCHEMY
+            + "import warnings\n"
+            + "warnings.simplefilter('ignore', DeprecationWarning)\n"
+            + "import netrun_pytest_fixtures as plugin\n"
+            + "import netrun.testing.database as db\n"
+            + "import netrun_pytest_fixtures.database as legacy_db\n"
+            + "assert db._HAS_SQLALCHEMY is False\n"
+            + "assert legacy_db._HAS_SQLALCHEMY is False\n"
+            + "assert callable(plugin.mock_redis) and callable(plugin.async_engine)\n"
+            + "print('ok')\n"
+        )
+        assert result.returncode == 0, result.stderr
+        assert result.stdout.strip() == "ok"
+
+    def test_database_fixtures_skip_without_sqlalchemy(self, tmp_path):
+        """Database fixtures skip, naming the extra; other fixtures still work."""
+        test_file = tmp_path / "test_no_sqlalchemy.py"
+        test_file.write_text(
+            "async def test_engine(async_engine):\n"
+            "    raise AssertionError('should have been skipped')\n"
+            "\n"
+            "async def test_session(async_db_session):\n"
+            "    raise AssertionError('should have been skipped')\n"
+            "\n"
+            "def test_mock_session(mock_db_session):\n"
+            "    raise AssertionError('should have been skipped')\n"
+            "\n"
+            "def test_other_fixtures(test_database_url, test_user):\n"
+            "    assert 'sqlite' in test_database_url or 'postgresql' in test_database_url\n"
+            "    assert test_user['id']\n"
+        )
+        result = self._run(
+            self._BLOCK_SQLALCHEMY
+            + "import pytest\n"
+            + "sys.exit(pytest.main([sys.argv[1], '-rs', '-q', '--rootdir', sys.argv[2],\n"
+            + "    '-c', sys.argv[3], '-W', 'ignore::DeprecationWarning',\n"
+            + "    '-p', 'pytest_asyncio.plugin', '-p', 'netrun_pytest_fixtures',\n"
+            + "    '-p', 'no:cacheprovider', '-o', 'asyncio_mode=auto']))\n",
+            str(test_file),
+            str(tmp_path),
+            os.devnull,
+        )
+        output = result.stdout + result.stderr
+        assert result.returncode == 0, output
+        assert "1 passed, 3 skipped" in output, output
+        assert "netrun-pytest-fixtures[sqlalchemy]" in output, output
+
+    def test_init_debug_log_accepted_by_stdlib_logger(self):
+        """The init log line must not pass keyword fields to the stdlib logger."""
+        result = self._run(
+            "import sys, logging, warnings\n"
+            "sys.modules['netrun_logging'] = None\n"
+            "logging.raiseExceptions = True\n"
+            "logging.basicConfig(level=logging.DEBUG, stream=sys.stdout)\n"
+            "import netrun.testing\n"
+            "print('ok')\n"
+        )
+        assert result.returncode == 0, result.stderr
+        assert "netrun-pytest-fixtures initialized (version " in result.stdout
+        assert result.stdout.strip().endswith("ok")
+
+
 # Integration tests
 class TestFixtureIntegration:
     """Test fixtures working together."""
 
     @pytest.mark.asyncio
-    async def test_async_with_redis(self, event_loop, mock_redis):
+    async def test_async_with_redis(self, mock_redis):
         """Test async event loop with Redis mock."""
         await mock_redis.set("key", "value")
         mock_redis.set.assert_called_once()

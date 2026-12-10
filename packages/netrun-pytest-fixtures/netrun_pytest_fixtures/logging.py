@@ -325,6 +325,9 @@ def mock_log_handler():
 
     handler = MagicMock(spec=logging.Handler)
     handler.level = logging.DEBUG
+    # Loggers call handle(), which on a real Handler calls emit(). Forward it
+    # so the documented `emit.assert_called_once()` usage works on the mock.
+    handler.handle.side_effect = handler.emit
     return handler
 
 

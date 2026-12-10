@@ -39,7 +39,7 @@ Author: Netrun Systems
 License: MIT
 """
 
-__version__ = "2.1.0"
+__version__ = "2.1.1"
 __author__ = "Netrun Systems"
 __license__ = "MIT"
 
@@ -55,7 +55,12 @@ except ImportError:
     _logger = logging.getLogger(__name__)
     _logger.debug("netrun-logging not installed - using standard logging")
 
-_logger.debug("netrun-pytest-fixtures initialized", version=__version__)
+# Keyword fields are a netrun-logging feature; the stdlib logger raises
+# TypeError on them, so only pass them when netrun-logging is in use.
+if _use_netrun_logging:
+    _logger.debug("netrun-pytest-fixtures initialized", version=__version__)
+else:
+    _logger.debug("netrun-pytest-fixtures initialized (version %s)", __version__)
 
 # Import all fixtures to make them available when package is loaded
 # Pytest will auto-discover these when package is installed as plugin

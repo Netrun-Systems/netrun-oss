@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "netrun-pytest-fixtures"
-version = "2.1.0"
+version = "2.1.1"
 description = "Unified pytest fixtures for Netrun Systems services - eliminates 71% fixture duplication"
 readme = "README.md"
 requires-python = ">=3.10"

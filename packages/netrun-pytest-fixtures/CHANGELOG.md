@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - 2026-12-10
+
+### Fixed
+- Pytest no longer fails at start-up when SQLAlchemy is not installed. The
+  database fixture module imported `sqlalchemy` unconditionally, and because the
+  package registers a `pytest11` plugin, a plain `pip install netrun-pytest-fixtures`
+  (without the `sqlalchemy` or `all` extra) raised `ModuleNotFoundError` in every
+  project that had it installed. The import is now guarded: all other fixtures
+  load as normal, and `async_engine`, `async_session_factory`, `mock_db_session`
+  and the fixtures built on them skip the requesting test with a message naming
+  `pip install netrun-pytest-fixtures[sqlalchemy]`.
+- Importing the package with DEBUG logging enabled and `netrun-logging` absent no
+  longer raises `TypeError`: the initialisation log line passed a `version=`
+  keyword that only the netrun-logging logger accepts.
+- `mock_log_handler` now records `emit` when a logger dispatches to it, as its
+  documentation shows. The mock replaced `Handler.handle`, so `emit` was never
+  called and `mock_log_handler.emit.assert_called_once()` always failed.
+
+### Changed
+- The package's own tests no longer request the `event_loop` fixture, which was
+  already removed from `netrun.testing` because it conflicts with
+  pytest-asyncio >= 0.23.
+
 ## [1.0.0] - 2025-12-04
 
 ### Added

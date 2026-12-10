@@ -19,17 +19,46 @@ Fixtures:
     - async_session_factory: Session factory for creating sessions
     - async_db_session: Async database session with automatic cleanup
     - init_test_database: Initialize database schema for testing
+
+Requires the optional SQLAlchemy dependency:
+    pip install netrun-pytest-fixtures[sqlalchemy]
+
+Without it this module still imports (the package is a pytest plugin, so an
+import error here would break pytest start-up for every project) and the
+fixtures that need SQLAlchemy skip the requesting test instead.
 """
 
+# Annotations below name SQLAlchemy types that may be absent at runtime.
+from __future__ import annotations
+
 import pytest
-from typing import AsyncGenerator, Generator
-from sqlalchemy.ext.asyncio import (
-    AsyncEngine,
-    AsyncSession,
-    create_async_engine,
-    async_sessionmaker
+from typing import Any, AsyncGenerator, Generator
+
+# SQLAlchemy is an optional dependency (the `sqlalchemy` and `all` extras).
+try:
+    from sqlalchemy.ext.asyncio import (
+        AsyncEngine,
+        AsyncSession,
+        create_async_engine,
+        async_sessionmaker
+    )
+    from sqlalchemy.orm import DeclarativeBase
+    _HAS_SQLALCHEMY = True
+except ImportError:
+    _HAS_SQLALCHEMY = False
+    AsyncEngine = AsyncSession = DeclarativeBase = Any  # type: ignore[assignment,misc]
+    create_async_engine = async_sessionmaker = None  # type: ignore[assignment]
+
+_SQLALCHEMY_MISSING_MESSAGE = (
+    "SQLAlchemy is not installed; the netrun-pytest-fixtures database fixtures "
+    "need it. Install it with: pip install netrun-pytest-fixtures[sqlalchemy]"
 )
-from sqlalchemy.orm import DeclarativeBase
+
+
+def _require_sqlalchemy() -> None:
+    """Skip the requesting test when the optional SQLAlchemy extra is absent."""
+    if not _HAS_SQLALCHEMY:
+        pytest.skip(_SQLALCHEMY_MISSING_MESSAGE)
 
 # Graceful netrun-logging integration (optional)
 _use_netrun_logging = False
@@ -88,6 +117,7 @@ async def async_engine(test_database_url: str) -> AsyncGenerator[AsyncEngine, No
                 result = await conn.execute(text("SELECT 1"))
                 assert result is not None
     """
+    _require_sqlalchemy()
     engine = create_async_engine(
         test_database_url,
         echo=False,  # Set to True for SQL debugging
@@ -120,6 +150,7 @@ def async_session_factory(async_engine: AsyncEngine) -> async_sessionmaker[Async
                     # Independent sessions for concurrent testing
                     pass
     """
+    _require_sqlalchemy()
     return async_sessionmaker(
         async_engine,
         class_=AsyncSession,
@@ -225,6 +256,7 @@ def mock_db_session():
     """
     from unittest.mock import MagicMock, AsyncMock
 
+    _require_sqlalchemy()
     session = MagicMock(spec=AsyncSession)
     session.execute = AsyncMock()
     session.commit = AsyncMock()
