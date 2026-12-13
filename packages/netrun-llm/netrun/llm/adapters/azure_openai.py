@@ -30,6 +30,7 @@ except ImportError:
     AZURE_AVAILABLE = False
     AzureOpenAI = None
     DefaultAzureCredential = None
+    get_bearer_token_provider = None
     OpenAIError = Exception
     RateLimitError = Exception
     APIError = Exception

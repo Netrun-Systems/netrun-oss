@@ -40,6 +40,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   conceptual fix as netrun-errors' `safe_http_error` (B1), scoped to the LLM
   layer. New module `netrun.llm.redaction`.
 
+### Fixed
+- `netrun.llm.adapters.azure_openai` now defines `get_bearer_token_provider =
+  None` when `azure-identity` is not installed, matching the other fallback
+  placeholders. Without it, tests that patch that name errored with
+  `AttributeError` on installs without the `[azure]` extra.
+
 ## [1.0.0] - 2025-12-04
 
 ### Added
