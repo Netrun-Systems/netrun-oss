@@ -5,11 +5,23 @@ Verification script for netrun-core namespace package.
 This script tests all critical functionality of the netrun-core foundation package.
 """
 
+import re
 import sys
 import os
 
 # Add current directory to path for testing
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+
+def expected_version():
+    """The version declared in pyproject.toml, the single source of truth."""
+    pyproject = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pyproject.toml")
+    with open(pyproject, encoding="utf-8") as handle:
+        match = re.search(r'^version\s*=\s*"([^"]+)"', handle.read(), re.MULTILINE)
+    if match is None:
+        raise AssertionError("No version found in pyproject.toml")
+    return match.group(1)
+
 
 def test_import():
     """Test basic import functionality."""
@@ -29,7 +41,8 @@ def test_version_info():
         import netrun
 
         assert hasattr(netrun, '__version__'), "Missing __version__ attribute"
-        assert netrun.__version__ == "1.0.0", f"Version mismatch: {netrun.__version__}"
+        expected = expected_version()
+        assert netrun.__version__ == expected, f"Version mismatch: {netrun.__version__} != {expected}"
         print(f"  ✓ Version: {netrun.__version__}")
 
         assert hasattr(netrun, '__author__'), "Missing __author__ attribute"

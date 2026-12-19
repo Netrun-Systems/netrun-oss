@@ -18,7 +18,7 @@ Example usage:
     from netrun.errors import NetrunError
 """
 
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 __author__ = "Netrun Systems"
 __email__ = "dev@netrunsystems.com"
 
