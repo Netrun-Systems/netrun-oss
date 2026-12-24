@@ -7,6 +7,19 @@ import pytest
 from netrun.cache import CacheConfig, MemoryCache
 
 
+class FakeClock:
+    """Stand-in for the time module as netrun.cache.memory_cache uses it."""
+
+    def __init__(self, now: float = 1_000_000.0) -> None:
+        self.now = now
+
+    def time(self) -> float:
+        return self.now
+
+    def advance(self, seconds: float) -> None:
+        self.now += seconds
+
+
 @pytest.mark.unit
 class TestMemoryCache:
     """Unit tests for MemoryCache."""
@@ -18,6 +31,13 @@ class TestMemoryCache:
         await cache.initialize()
         yield cache
         await cache.close()
+
+    @pytest.fixture
+    def clock(self, monkeypatch: pytest.MonkeyPatch) -> FakeClock:
+        """Replace the clock MemoryCache reads, so expiry needs no real sleep."""
+        clock = FakeClock()
+        monkeypatch.setattr("netrun.cache.memory_cache.time", clock)
+        return clock
 
     async def test_initialize(self, cache: MemoryCache) -> None:
         """Test cache initialization."""
@@ -143,6 +163,83 @@ class TestMemoryCache:
 
         assert await cache.decrement("counter") == 9
         assert await cache.decrement("counter", 5) == 4
+
+    async def test_increment_expired_counter_restarts(
+        self, cache: MemoryCache, clock: FakeClock
+    ) -> None:
+        """Test increment treats an expired counter as absent."""
+        await cache.set("counter", 10, ttl=1)
+        clock.advance(2)
+
+        # Starts again from amount, not from the expired value
+        assert await cache.increment("counter") == 1
+        assert await cache.get("counter") == 1
+        assert await cache.increment("counter", 5) == 6
+
+        # Same with an amount other than 1
+        await cache.set("other", 10, ttl=1)
+        clock.advance(2)
+        assert await cache.increment("other", 5) == 5
+        assert await cache.get("other") == 5
+
+    async def test_decrement_expired_counter_restarts(
+        self, cache: MemoryCache, clock: FakeClock
+    ) -> None:
+        """Test decrement treats an expired counter as absent."""
+        await cache.set("counter", 10, ttl=1)
+        clock.advance(2)
+
+        assert await cache.decrement("counter") == -1
+        assert await cache.get("counter") == -1
+
+        await cache.set("other", 10, ttl=1)
+        clock.advance(2)
+        assert await cache.decrement("other", 3) == -3
+        assert await cache.get("other") == -3
+
+    async def test_increment_expired_counter_gets_fresh_expiry(
+        self, cache: MemoryCache, clock: FakeClock
+    ) -> None:
+        """Test a restarted counter expires default_ttl after the restart."""
+        await cache.set("counter", 10, ttl=1)
+        clock.advance(2)
+        assert await cache.increment("counter") == 1
+
+        _, expiry = cache._cache[cache._make_key("counter")]
+        assert expiry > clock.now
+        assert expiry == clock.now + cache.default_ttl
+
+        # Readable for the whole new TTL, then gone
+        clock.advance(cache.default_ttl - 1)
+        assert await cache.get("counter") == 1
+        clock.advance(2)
+        assert await cache.get("counter") is None
+
+    async def test_increment_live_counter_keeps_expiry(
+        self, cache: MemoryCache, clock: FakeClock
+    ) -> None:
+        """Test a live counter increments in place and keeps its expiry."""
+        await cache.set("counter", 10, ttl=60)
+        _, original_expiry = cache._cache[cache._make_key("counter")]
+
+        clock.advance(30)
+        assert await cache.increment("counter") == 11
+        assert await cache.decrement("counter", 3) == 8
+        assert cache._cache[cache._make_key("counter")] == (8, original_expiry)
+
+        # Expires 60s after set(), not 60s after the last increment
+        clock.advance(31)
+        assert await cache.get("counter") is None
+
+    async def test_increment_expired_non_integer_restarts(
+        self, cache: MemoryCache, clock: FakeClock
+    ) -> None:
+        """Test an expired non-integer entry counts as absent for increment."""
+        await cache.set("key1", "string_value", ttl=1)
+        clock.advance(2)
+
+        assert await cache.increment("key1", 4) == 4
+        assert await cache.get("key1") == 4
 
     async def test_lru_eviction(self, cache: MemoryCache) -> None:
         """Test LRU eviction when cache is full."""

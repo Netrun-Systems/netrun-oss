@@ -28,7 +28,7 @@ from .cache_manager import CacheManager
 # Import decorators
 from .decorators import cache_invalidate, cached
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = [
     # Core classes

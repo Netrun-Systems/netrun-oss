@@ -307,6 +307,8 @@ class MemoryCache:
         """
         Increment counter (atomic operation).
 
+        An expired entry counts as absent: the counter starts again from amount.
+
         Args:
             key: Counter key
             amount: Amount to increment
@@ -320,6 +322,12 @@ class MemoryCache:
         cache_key = self._make_key(key)
 
         async with self._lock:
+            if cache_key in self._cache:
+                _, expiry = self._cache[cache_key]
+                if self._is_expired(expiry):
+                    # Expired - remove so the counter starts again below
+                    del self._cache[cache_key]
+
             if cache_key in self._cache:
                 value, expiry = self._cache[cache_key]
                 if isinstance(value, int):
