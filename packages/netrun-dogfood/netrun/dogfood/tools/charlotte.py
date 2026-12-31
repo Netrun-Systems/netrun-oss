@@ -17,8 +17,8 @@ import httpx
 
 from mcp.types import Tool, TextContent
 
-from netrun_dogfood.config import get_config
-from netrun_dogfood.auth import DogfoodAuth
+from netrun.dogfood.config import get_config
+from netrun.dogfood.auth import DogfoodAuth
 
 
 def get_tools() -> List[Tool]:

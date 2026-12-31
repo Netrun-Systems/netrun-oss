@@ -15,7 +15,7 @@ import logging
 from netrun_auth.integrations.azure_ad import AzureADClient, AzureADConfig
 from netrun_auth.core.exceptions import AuthenticationError
 
-from netrun_dogfood.config import DogfoodConfig, get_config
+from netrun.dogfood.config import DogfoodConfig, get_config
 
 logger = logging.getLogger(__name__)
 

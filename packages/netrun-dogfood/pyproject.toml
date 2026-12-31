@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "netrun-dogfood"
-version = "2.0.0"
+version = "2.0.1"
 description = "MCP server providing unified API access to all Netrun Systems products - Dogfood Server"
 authors = [
     {name = "Daniel Garza", email = "daniel@netrunsystems.com"}
@@ -32,7 +32,7 @@ dependencies = [
     "pydantic>=2.5.0",
     "pydantic-settings>=2.1.0",
     "httpx>=0.26.0",
-    "netrun-auth[azure]>=2.0.0",
+    "netrun-auth[azure,oauth]>=2.0.0",
 ]
 
 [project.optional-dependencies]

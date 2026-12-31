@@ -4,6 +4,12 @@ All notable changes to this package are documented here.
 
 ## [2.1.0] - 2026-09-22
 
+### Fixed (2026-12-31, before publication)
+
+- `import netrun.ratelimit` failed in a fresh interpreter because its modules
+  imported from the deprecated `netrun_ratelimit` shim. They now import from
+  `netrun.ratelimit`.
+
 ### Added (back-port B5)
 
 Tier-driven rate limiting, generalized from the production middleware in

@@ -12,7 +12,7 @@ Author: Netrun Systems
 Version: 1.0.0
 """
 
-from netrun_dogfood.tools import (
+from netrun.dogfood.tools import (
     intirkon,
     charlotte,
     meridian,
