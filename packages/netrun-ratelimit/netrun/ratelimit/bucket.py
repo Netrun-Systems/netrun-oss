@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from typing import Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from netrun_ratelimit.backends import RateLimitBackend
+    from netrun.ratelimit.backends import RateLimitBackend
 
 
 @dataclass
@@ -86,7 +86,7 @@ class TokenBucket:
     def backend(self) -> "RateLimitBackend":
         """Get the backend, creating a default memory backend if needed."""
         if self._backend is None:
-            from netrun_ratelimit.backends import MemoryBackend
+            from netrun.ratelimit.backends import MemoryBackend
             self._backend = MemoryBackend()
         return self._backend
 
@@ -170,7 +170,7 @@ class RateLimiter:
         key_prefix: Prefix for all rate limit keys.
 
     Example:
-        from netrun_ratelimit import RateLimiter, RedisBackend
+        from netrun.ratelimit import RateLimiter, RedisBackend
 
         # Create limiter with Redis backend
         backend = RedisBackend(redis_url="redis://localhost:6379")
@@ -208,7 +208,7 @@ class RateLimiter:
     def backend(self) -> "RateLimitBackend":
         """Get the backend, creating a default memory backend if needed."""
         if self._backend is None:
-            from netrun_ratelimit.backends import MemoryBackend
+            from netrun.ratelimit.backends import MemoryBackend
             self._backend = MemoryBackend()
             self._default_bucket._backend = self._backend
         return self._backend

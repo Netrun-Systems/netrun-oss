@@ -10,8 +10,8 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Optional, Dict, Any
 
-from netrun_ratelimit.bucket import RateLimitResult
-from netrun_ratelimit.exceptions import RateLimitBackendError
+from netrun.ratelimit.bucket import RateLimitResult
+from netrun.ratelimit.exceptions import RateLimitBackendError
 
 
 @dataclass

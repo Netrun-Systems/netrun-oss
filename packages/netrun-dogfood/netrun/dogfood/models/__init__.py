@@ -5,7 +5,7 @@ Author: Netrun Systems
 Version: 1.0.0
 """
 
-from netrun_dogfood.models.schemas import (
+from netrun.dogfood.models.schemas import (
     TenantInfo,
     CostReport,
     ResourceInfo,

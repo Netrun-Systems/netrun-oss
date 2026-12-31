@@ -23,11 +23,11 @@ from mcp.server import Server
 from mcp.server.stdio import stdio_server
 from mcp.types import Tool, TextContent
 
-from netrun_dogfood.config import get_config, DogfoodConfig
-from netrun_dogfood.auth import get_auth, DogfoodAuth
+from netrun.dogfood.config import get_config, DogfoodConfig
+from netrun.dogfood.auth import get_auth, DogfoodAuth
 
 # Import tool modules
-from netrun_dogfood.tools import (
+from netrun.dogfood.tools import (
     intirkon,
     charlotte,
     meridian,

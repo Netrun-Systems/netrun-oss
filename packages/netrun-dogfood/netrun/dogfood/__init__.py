@@ -11,11 +11,11 @@ This MCP server provides Claude Code agents with direct access to:
 All APIs are secured with MSAL/Azure AD authentication.
 
 Author: Netrun Systems
-Version: 2.0.0
+Version: 2.0.1
 Date: 2025-12-18
 """
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 __author__ = "Netrun Systems"
 
 from netrun.dogfood.config import DogfoodConfig

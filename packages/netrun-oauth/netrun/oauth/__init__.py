@@ -12,7 +12,7 @@ Version: 1.0.0
 SDLC v2.2 Compliant
 """
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 
 from .factory import OAuthAdapterFactory
 from .token_manager import (

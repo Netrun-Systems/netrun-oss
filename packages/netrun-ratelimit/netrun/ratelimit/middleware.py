@@ -8,8 +8,8 @@ key extraction and response handling.
 from typing import Callable, Optional, Awaitable, Union, TYPE_CHECKING
 import time
 
-from netrun_ratelimit.bucket import RateLimiter, RateLimitResult
-from netrun_ratelimit.exceptions import RateLimitExceeded
+from netrun.ratelimit.bucket import RateLimiter, RateLimitResult
+from netrun.ratelimit.exceptions import RateLimitExceeded
 
 if TYPE_CHECKING:
     from netrun.ratelimit.config import TierLimits, TierResolver
@@ -104,7 +104,7 @@ class RateLimitMiddleware:
 
     Example:
         from fastapi import FastAPI
-        from netrun_ratelimit import RateLimiter, MemoryBackend, RateLimitMiddleware
+        from netrun.ratelimit import RateLimiter, MemoryBackend, RateLimitMiddleware
 
         app = FastAPI()
         limiter = RateLimiter(backend=MemoryBackend(), rate=100, period=60)
@@ -255,7 +255,7 @@ class SlidingWindowMiddleware:
         key_func: Optional[KeyFunc] = None,
         backend: Optional["RateLimitBackend"] = None,  # noqa: F821
     ) -> None:
-        from netrun_ratelimit.backends import MemoryBackend
+        from netrun.ratelimit.backends import MemoryBackend
 
         self.app = app
         self.rate = rate

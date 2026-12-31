@@ -8,8 +8,8 @@ from functools import wraps
 from typing import Callable, Optional, Any, Union
 import inspect
 
-from netrun_ratelimit.bucket import RateLimiter
-from netrun_ratelimit.exceptions import RateLimitExceeded
+from netrun.ratelimit.bucket import RateLimiter
+from netrun.ratelimit.exceptions import RateLimitExceeded
 
 
 def rate_limit(
@@ -31,7 +31,7 @@ def rate_limit(
 
     Example:
         from fastapi import FastAPI, Request
-        from netrun_ratelimit import rate_limit
+        from netrun.ratelimit import rate_limit
 
         app = FastAPI()
 
@@ -53,7 +53,7 @@ def rate_limit(
         # Create limiter if not provided
         nonlocal limiter
         if limiter is None:
-            from netrun_ratelimit.backends import MemoryBackend
+            from netrun.ratelimit.backends import MemoryBackend
             limiter = RateLimiter(
                 backend=MemoryBackend(),
                 rate=rate,
@@ -192,7 +192,7 @@ class RateLimitRoute:
 
     Example:
         from fastapi import APIRouter
-        from netrun_ratelimit import RateLimitRoute, RateLimiter, MemoryBackend
+        from netrun.ratelimit import RateLimitRoute, RateLimiter, MemoryBackend
 
         limiter = RateLimiter(backend=MemoryBackend(), rate=50, period=60)
 
