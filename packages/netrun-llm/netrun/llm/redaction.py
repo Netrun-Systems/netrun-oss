@@ -33,7 +33,8 @@ _SECRET_PATTERNS = [
     # Google API keys (AIza...) — the exact shape leaked in the 2026-06-10 incident.
     (re.compile(r"AIza[0-9A-Za-z_\-]{10,}"), REDACTED),
     # OpenAI / Anthropic style keys (sk-, sk-proj-, sk-ant-...).
-    (re.compile(r"sk-[A-Za-z0-9_\-]{8,}"), REDACTED),
+    # Not after a letter or digit, so "risk-assessment-tool" is left alone.
+    (re.compile(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_\-]{8,}"), REDACTED),
     # AWS access key IDs.
     (re.compile(r"AKIA[0-9A-Z]{16}"), REDACTED),
     # Bearer tokens — keep the "Bearer " label, redact the token.
