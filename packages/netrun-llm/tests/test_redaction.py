@@ -83,3 +83,18 @@ class TestRedactException:
 
         # Must degrade to [REDACTED], not propagate.
         assert redact_exception(Weird()) == REDACTED
+
+
+@pytest.mark.parametrize("text", [
+    "ask the risk-assessment-specialist",
+    "the task-management-dashboard is up",
+    "desk-reservation-system",
+])
+def test_ordinary_words_containing_sk_are_unchanged(text):
+    assert redact_secrets(text) == text
+
+
+@pytest.mark.parametrize("before", ["", " ", "=", ":", '"', "(", "/", "_"])
+def test_sk_key_is_redacted_after_any_separator(before):
+    key = "sk-" + "a1B2" * 8
+    assert key not in redact_secrets(f"key{before}{key}" if before else key)
